@@ -1,0 +1,1089 @@
+/* ============================================
+   Dashboard - Two Column Layout
+   ============================================ */
+
+.dashboardContainer {
+  width: 100%;
+  min-height: 100vh;
+  /* Background handled by PageBackground component */
+  padding: 2rem 2rem 2rem;
+}
+
+.dashboardContent {
+  max-width: var(--max-content-width);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  grid-template-rows: auto 1fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+.greetingRow {
+  grid-column: 1 / -1;
+}
+
+.leftColumn {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.rightColumn {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  position: sticky;
+  top: 6rem;
+}
+
+/* ============================================
+   Greeting Component
+   ============================================ */
+
+.greeting {
+  /* No margin needed - grid gap handles spacing */
+}
+
+.greetingText {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--gray-900);
+  margin: 0 0 0.25rem;
+  letter-spacing: -0.02em;
+}
+
+.greetingSub {
+  font-size: 1rem;
+  color: var(--gray-500);
+  margin: 0;
+}
+
+/* ============================================
+   Motivational Nudge
+   ============================================ */
+
+.nudgeContainer {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.875rem;
+  background: white;
+  border: 1px solid var(--gray-200);
+  border-radius: 20px;
+  margin-top: 0.75rem;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+
+.nudgeIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.nudgeStreak {
+  background: rgba(239, 68, 68, 0.12);
+  color: #DC2626;
+}
+
+.nudgeWeekly {
+  background: var(--brand-blue-light);
+  color: var(--brand-blue);
+}
+
+.nudgeMilestone {
+  background: rgba(245, 158, 11, 0.12);
+  color: #D97706;
+}
+
+.nudgeMotivation {
+  background: var(--type-timed-bg);
+  color: var(--type-timed-text);
+}
+
+.nudgeMessage {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--gray-700);
+}
+
+/* ============================================
+   Today's Workout Card (Hero)
+   ============================================ */
+
+.todayCard {
+  background: white;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+}
+
+.todayCardHeader {
+  background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+  padding: 1.5rem;
+  color: white;
+}
+
+.todayBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  background: rgba(255, 255, 255, 0.2);
+  padding: 0.375rem 0.75rem;
+  border-radius: 8px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.75rem;
+}
+
+.todaySessionName {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin: 0 0 0.25rem;
+  letter-spacing: -0.01em;
+}
+
+.todayProgramInfo {
+  font-size: 0.9rem;
+  opacity: 0.9;
+  margin: 0 0 1rem;
+}
+
+.todayMeta {
+  display: flex;
+  gap: 1rem;
+}
+
+.todayMetaItem {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-size: 0.85rem;
+  opacity: 0.9;
+}
+
+/* Exercise List in Today Card */
+.todayExerciseList {
+  padding: 0.75rem 0;
+}
+
+.todayExerciseItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 0.875rem 1.5rem;
+  border-bottom: 1px solid var(--gray-100);
+}
+
+.todayExerciseItem:last-child {
+  border-bottom: none;
+}
+
+.exerciseNumber {
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--gray-100);
+  border-radius: 8px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--gray-600);
+  flex-shrink: 0;
+}
+
+.exerciseInfo {
+  flex: 1;
+  min-width: 0;
+}
+
+.exerciseNameText {
+  display: block;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--gray-900);
+}
+
+.exerciseMuscles {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--gray-500);
+  margin-top: 0.125rem;
+}
+
+.exerciseRightSide {
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.exerciseSetsReps {
+  display: block;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--gray-900);
+}
+
+.exerciseWeight {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--gray-500);
+  margin-top: 0.125rem;
+}
+
+/* Start Workout Button */
+.startWorkoutBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: calc(100% - 2rem);
+  margin: 0.75rem 1rem 1.25rem;
+  padding: 1rem 1.5rem;
+  background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+  color: white;
+  border: none;
+  border-radius: 14px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 14px rgba(34, 197, 94, 0.35);
+  font-family: inherit;
+}
+
+.startWorkoutBtn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(34, 197, 94, 0.45);
+}
+
+.startWorkoutBtn:active {
+  transform: translateY(0);
+}
+
+/* ============================================
+   Quick Actions Grid
+   ============================================ */
+
+.quickActionsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+.quickActionBtn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1.25rem 1rem;
+  background: white;
+  border: none;
+  border-radius: 16px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+  font-family: inherit;
+}
+
+.quickActionBtn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+.quickActionIcon {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  color: white;
+}
+
+.quickActionBlue .quickActionIcon {
+  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+}
+
+.quickActionPurple .quickActionIcon {
+  background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
+}
+
+.quickActionAmber .quickActionIcon {
+  background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+}
+
+.quickActionLabel {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--gray-700);
+}
+
+/* ============================================
+   Weekly Goal Card
+   ============================================ */
+
+.weeklyGoalCard {
+  background: white;
+  border-radius: 20px;
+  padding: 1.5rem;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+}
+
+.weeklyGoalHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 1rem;
+}
+
+.weeklyGoalTitle {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--gray-900);
+  margin: 0 0 0.125rem;
+}
+
+.weeklyGoalDateRange {
+  font-size: 0.75rem;
+  color: var(--gray-500);
+}
+
+/* Goal Summary (right side of header) */
+.goalSummary {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.25rem;
+}
+
+.goalCountText {
+  font-size: 1.125rem;
+  color: var(--gray-900);
+}
+
+.goalStatusBadge {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--brand-green);
+}
+
+/* Week Progress Row */
+.weekProgressContainer {
+  display: flex;
+  justify-content: space-between;
+  border-top: 1px solid var(--gray-100);
+  padding-top: 1rem;
+}
+
+.weekDayColumn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.weekDayLabel {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--gray-500);
+  text-transform: uppercase;
+}
+
+.weekDayIndicator {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.65rem;
+  font-weight: 600;
+}
+
+.weekDayCompleted {
+  background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+  color: white;
+}
+
+.weekDayToday {
+  background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+  color: white;
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.2);
+}
+
+.weekDayRest {
+  background: var(--gray-100);
+  color: var(--gray-400);
+}
+
+.weekDayUpcoming {
+  background: var(--gray-100);
+  color: var(--gray-400);
+}
+
+.restText {
+  font-size: 0.5rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+/* ============================================
+   Program Progress Card
+   ============================================ */
+
+.programProgressCard {
+  background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+  border-radius: 20px;
+  padding: 1.5rem;
+  color: white;
+}
+
+.programProgressLabel {
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  opacity: 0.7;
+  display: block;
+  margin-bottom: 0.375rem;
+}
+
+.programProgressName {
+  font-size: 1.125rem;
+  font-weight: 700;
+  margin: 0 0 1rem;
+}
+
+.progressBarContainer {
+  height: 8px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 0.75rem;
+}
+
+.progressBarFill {
+  height: 100%;
+  background: linear-gradient(90deg, #f59e0b 0%, #fbbf24 100%);
+  border-radius: 4px;
+  transition: width 0.5s ease;
+}
+
+.progressStats {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.progressWeekText {
+  font-size: 0.875rem;
+  opacity: 0.9;
+}
+
+.progressWeekNum {
+  color: #fbbf24;
+  font-weight: 700;
+}
+
+.progressPercent {
+  font-size: 0.875rem;
+  color: #fbbf24;
+  font-weight: 600;
+}
+
+/* ============================================
+   Recent Workouts Card
+   ============================================ */
+
+.recentWorkoutsCard {
+  background: white;
+  border-radius: 20px;
+  padding: 1.5rem;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+}
+
+.recentWorkoutsHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.recentWorkoutsTitle {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--gray-900);
+  margin: 0;
+}
+
+.viewAllLink {
+  background: none;
+  border: none;
+  color: var(--brand-blue);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0;
+  font-family: inherit;
+}
+
+.viewAllLink:hover {
+  text-decoration: underline;
+}
+
+.recentWorkoutsList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.recentWorkoutItem {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 0;
+}
+
+.recentWorkoutIcon {
+  width: 36px;
+  height: 36px;
+  background: var(--gray-100);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--gray-500);
+  flex-shrink: 0;
+}
+
+.recentWorkoutInfo {
+  flex: 1;
+  min-width: 0;
+}
+
+.recentWorkoutName {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--gray-900);
+}
+
+.recentWorkoutMeta {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--gray-500);
+}
+
+.recentWorkoutCheck {
+  color: var(--brand-green);
+  flex-shrink: 0;
+}
+
+.recentWorkoutsEmpty {
+  text-align: center;
+  padding: 1rem 0;
+}
+
+.recentWorkoutsEmpty p {
+  color: var(--gray-500);
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+/* ============================================
+   Rest Day Card (Inline)
+   ============================================ */
+
+.restDayCard {
+  background: white;
+  border-radius: 20px;
+  padding: 2rem;
+  text-align: center;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+}
+
+.restDayCardIcon {
+  margin-bottom: 1rem;
+}
+
+.restDayCardTitle {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--gray-900);
+  margin: 0 0 0.5rem;
+}
+
+.restDayCardMessage {
+  font-size: 1rem;
+  color: var(--gray-600);
+  margin: 0 0 1.5rem;
+  line-height: 1.5;
+}
+
+.nextWorkoutPreviewInline {
+  background: var(--gray-50);
+  border-radius: 12px;
+  padding: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.nextWorkoutLabelSmall {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--gray-500);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 600;
+}
+
+.nextWorkoutDaySmall {
+  display: block;
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--brand-blue);
+  margin: 0.25rem 0;
+}
+
+.nextWorkoutNamesSmall {
+  display: block;
+  font-size: 0.9rem;
+  color: var(--gray-700);
+}
+
+.restDayCardActions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.freestyleBtn {
+  background: transparent;
+  color: var(--gray-600);
+  border: 1px solid var(--gray-300);
+  padding: 0.75rem 1.5rem;
+  border-radius: 12px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: inherit;
+}
+
+.freestyleBtn:hover {
+  background: var(--gray-100);
+  border-color: var(--gray-400);
+  color: var(--gray-700);
+}
+
+.viewProgramBtn {
+  background: var(--gradient-primary);
+  color: white;
+  border: none;
+  padding: 0.875rem 1.5rem;
+  border-radius: 12px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: inherit;
+  box-shadow: var(--shadow-blue);
+  order: -1; /* Move to top of flex column */
+}
+
+.viewProgramBtn:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-blue-hover);
+}
+
+/* ============================================
+   Full Screen States (Not Started, Ended, Error)
+   ============================================ */
+
+.fullScreenContainer {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* Background handled by PageBackground component */
+  padding: 2rem 2rem 2rem;
+}
+
+.fullScreenContent {
+  text-align: center;
+  max-width: 500px;
+}
+
+.fullScreenIcon {
+  margin-bottom: 1.5rem;
+}
+
+.fullScreenHeadline {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--gray-900);
+  margin: 0 0 1rem;
+  letter-spacing: -0.02em;
+}
+
+.fullScreenMessage {
+  font-size: 1.1rem;
+  color: var(--gray-600);
+  line-height: 1.6;
+  margin: 0 0 1.5rem;
+}
+
+.fullScreenHint {
+  background: var(--brand-yellow-light);
+  border-radius: 12px;
+  padding: 1rem 1.5rem;
+  margin-bottom: 1.5rem;
+  border: 1px solid rgba(249, 200, 70, 0.3);
+}
+
+.fullScreenHint p {
+  margin: 0;
+  color: var(--gray-700);
+  font-size: 0.95rem;
+}
+
+.viewProgramBtnLarge {
+  background: var(--gradient-primary);
+  color: white;
+  border: none;
+  padding: 1rem 2rem;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: inherit;
+  box-shadow: var(--shadow-blue);
+}
+
+.viewProgramBtnLarge:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-blue-hover);
+}
+
+/* ============================================
+   Loading Skeleton
+   ============================================ */
+
+.skeletonGreeting {
+  margin-bottom: 1.5rem;
+}
+
+.skeletonCard {
+  background: white;
+  border-radius: 20px;
+  padding: 1.5rem;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.04);
+}
+
+.skeletonCardHeader {
+  height: 120px;
+  background: linear-gradient(90deg, var(--gray-200) 25%, var(--gray-300) 50%, var(--gray-200) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: 12px;
+  margin-bottom: 1rem;
+}
+
+.skeletonSideCard {
+  height: 160px;
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.04);
+  position: relative;
+  overflow: hidden;
+}
+
+.skeletonSideCard::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent 25%, var(--gray-100) 50%, transparent 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+.skeletonLine {
+  background: linear-gradient(90deg, var(--gray-100) 25%, var(--gray-200) 50%, var(--gray-100) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: 8px;
+}
+
+.skeletonShort {
+  width: 160px;
+  height: 20px;
+  margin-top: 8px;
+}
+
+.skeletonMedium {
+  width: 280px;
+  height: 32px;
+}
+
+.skeletonTitle {
+  width: 60%;
+  height: 24px;
+}
+
+.skeletonText {
+  width: 80%;
+  height: 16px;
+  margin-top: 12px;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+/* ============================================
+   Error State
+   ============================================ */
+
+.errorHeadline {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--gray-900);
+  margin: 0 0 1rem;
+}
+
+.errorMessage {
+  font-size: 1rem;
+  color: var(--gray-600);
+  margin: 0 0 1.5rem;
+  line-height: 1.5;
+}
+
+.retryButton {
+  background: var(--gradient-primary);
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: inherit;
+  box-shadow: var(--shadow-blue);
+}
+
+.retryButton:hover {
+  box-shadow: var(--shadow-blue-hover);
+  transform: translateY(-1px);
+}
+
+/* ============================================
+   Empty State / Hero Section
+   ============================================ */
+
+.heroContainer {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* Background handled by PageBackground component */
+  padding: 2rem 2rem 2rem;
+}
+
+.heroContent {
+  text-align: center;
+  max-width: 600px;
+  padding: 2rem;
+}
+
+.heroIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 80px;
+  height: 80px;
+  background: var(--gradient-primary);
+  border-radius: 20px;
+  color: white;
+  margin-bottom: 1.5rem;
+  box-shadow: var(--shadow-blue);
+}
+
+.heroHeadline {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--gray-900);
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  margin: 0 0 1.5rem;
+}
+
+.heroSubheadline {
+  font-size: 1.125rem;
+  color: var(--gray-600);
+  margin-bottom: 2rem;
+  line-height: 1.6;
+}
+
+.benefitsList {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 2.5rem;
+  text-align: left;
+  display: inline-block;
+}
+
+.benefitsList li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 0;
+  color: var(--gray-800);
+  font-size: 1.05rem;
+}
+
+.benefitsList li svg {
+  color: var(--brand-blue);
+  flex-shrink: 0;
+}
+
+.heroCta {
+  background: var(--gradient-primary);
+  color: white;
+  padding: 1rem 2.5rem;
+  font-size: 1.125rem;
+  font-weight: 600;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: var(--shadow-blue);
+  font-family: inherit;
+}
+
+.heroCta:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-blue-hover);
+}
+
+.heroCta:active {
+  transform: translateY(0);
+}
+
+/* ============================================
+   Responsive Design
+   ============================================ */
+
+@media (max-width: 1024px) {
+  .dashboardContent {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+    max-width: 640px;
+  }
+
+  .greetingRow {
+    grid-column: 1;
+  }
+
+  .rightColumn {
+    position: static;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+
+  .weeklyGoalCard {
+    grid-column: span 2;
+  }
+}
+
+@media (max-width: 768px) {
+  .dashboardContainer {
+    padding: 5rem 1rem 2rem;
+  }
+
+  .greetingText {
+    font-size: 1.5rem;
+  }
+
+  .todaySessionName {
+    font-size: 1.25rem;
+  }
+
+  .quickActionsGrid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.75rem;
+  }
+
+  .quickActionBtn {
+    padding: 1rem 0.5rem;
+  }
+
+  .quickActionIcon {
+    width: 40px;
+    height: 40px;
+  }
+
+  .quickActionLabel {
+    font-size: 0.75rem;
+  }
+
+  .rightColumn {
+    grid-template-columns: 1fr;
+  }
+
+  .weeklyGoalCard {
+    grid-column: span 1;
+  }
+
+  .heroHeadline {
+    font-size: 2rem;
+  }
+
+  .heroSubheadline {
+    font-size: 1rem;
+  }
+
+  .fullScreenHeadline {
+    font-size: 1.75rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .greetingText {
+    font-size: 1.35rem;
+  }
+
+  .todayMeta {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .weekDayIndicator {
+    width: 28px;
+    height: 28px;
+  }
+
+  .weekDayLabel {
+    font-size: 0.6rem;
+  }
+
+  .benefitsList li {
+    font-size: 0.95rem;
+  }
+}

@@ -1,0 +1,326 @@
+/* Exercise Type Selector */
+.typeSelectorContainer {
+  margin-bottom: 2rem;
+}
+
+.typeSelectorTitle {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--apple-text);
+  margin-bottom: 1rem;
+  text-align: center;
+}
+
+.typeGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.typeCard {
+  all: unset;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem 1rem;
+  background: white;
+  border: 2px solid var(--color-border-default);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all var(--transition-normal);
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.typeCard:hover {
+  border-color: var(--apple-blue);
+  background: var(--color-bg-subtle);
+  transform: translateY(-1px);
+}
+
+.typeCardSelected {
+  border-color: var(--apple-blue);
+  background: rgba(0, 113, 227, 0.05);
+  box-shadow: 0 0 0 4px rgba(0, 113, 227, 0.1);
+}
+
+.typeIcon {
+  width: 28px;
+  height: 28px;
+  margin-bottom: 0.5rem;
+  color: var(--apple-blue);
+  stroke-width: 1.5;
+}
+
+.typeLabel {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--apple-text);
+  margin-bottom: 0.25rem;
+}
+
+.typeDescription {
+  font-size: 0.813rem;
+  color: var(--apple-dark-gray);
+  line-height: 1.3;
+}
+
+/* Mobile responsive for type selector */
+@media (max-width: 640px) {
+  .typeGrid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+  }
+
+  .typeCard {
+    padding: 1rem 0.75rem;
+  }
+
+  .typeIcon {
+    width: 24px;
+    height: 24px;
+  }
+}
+
+/* Advanced Toggle */
+.advancedToggle {
+  all: unset;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  background: white;
+  border: 1px solid var(--color-border-default);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all var(--transition-normal);
+  font-size: 0.938rem;
+  font-weight: 500;
+  color: var(--apple-blue);
+  margin: 1rem 0;
+  width: 100%;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+.advancedToggle:hover {
+  background: var(--color-bg-subtle);
+  border-color: var(--apple-blue);
+}
+
+.advancedToggleText {
+  user-select: none;
+}
+
+.advancedToggleArrow {
+  transition: transform var(--transition-normal);
+}
+
+.advancedToggleArrowExpanded {
+  transform: rotate(180deg);
+}
+
+/* Fields Container */
+.fieldsContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* Field Sections */
+.fieldSection {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.sectionTitle {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--apple-dark-gray);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin: 0;
+}
+
+/* Field Rows */
+.fieldRow {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem;
+}
+
+/* Field Labels */
+.fieldLabel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  font-size: 0.938rem;
+  font-weight: 500;
+  color: var(--color-text-primary);
+}
+
+.fieldLabel.fullWidth {
+  grid-column: 1 / -1;
+}
+
+/* Input Fields */
+.fieldInput,
+.fieldSelect {
+  padding: 0.625rem 0.875rem;
+  border: 1.5px solid var(--color-border-hover);
+  border-radius: 8px;
+  font-size: 1rem;
+  outline: none;
+  transition: all var(--transition-normal);
+  background: white;
+  font-family: inherit;
+  color: var(--apple-text);
+  box-sizing: border-box;
+}
+
+.fieldInput:focus,
+.fieldSelect:focus {
+  border-color: var(--apple-blue);
+  box-shadow: 0 0 0 4px rgba(0, 113, 227, 0.15);
+}
+
+.fieldInput::placeholder {
+  color: var(--color-text-tertiary);
+}
+
+.fieldSelect {
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg width='12' height='8' viewBox='0 0 12 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1.5L6 6.5L11 1.5' stroke='%23374151' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.875rem center;
+  padding-right: 2.5rem;
+}
+
+/* Textarea */
+.fieldTextarea {
+  padding: 0.625rem 0.875rem;
+  border: 1.5px solid var(--color-border-hover);
+  border-radius: 8px;
+  font-size: 1rem;
+  outline: none;
+  transition: all var(--transition-normal);
+  font-family: inherit;
+  resize: vertical;
+  min-height: 4rem;
+  background: white;
+  color: var(--apple-text);
+  box-sizing: border-box;
+}
+
+.fieldTextarea:focus {
+  border-color: var(--apple-blue);
+  box-shadow: 0 0 0 4px rgba(0, 113, 227, 0.15);
+}
+
+.fieldTextarea::placeholder {
+  color: var(--color-text-tertiary);
+}
+
+/* Tempo Section */
+.tempoSection {
+  margin-top: 0.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--color-border-default);
+}
+
+.tempoTitle {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--apple-dark-gray);
+  margin: 0 0 0.75rem 0;
+}
+
+/* Checkbox Group */
+.checkboxGroup {
+  display: flex;
+  gap: 1.5rem;
+  margin-top: 0.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--color-border-default);
+}
+
+.checkboxLabel {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  user-select: none;
+  font-size: 0.938rem;
+  font-weight: 500;
+  color: var(--color-text-primary);
+}
+
+.checkbox {
+  appearance: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  border: 2px solid var(--color-border-hover);
+  border-radius: 4px;
+  cursor: pointer;
+  position: relative;
+  transition: all var(--transition-normal);
+  flex-shrink: 0;
+}
+
+.checkbox:hover {
+  border-color: var(--apple-blue);
+}
+
+.checkbox:checked {
+  background: var(--apple-blue);
+  border-color: var(--apple-blue);
+}
+
+.checkbox:checked::after {
+  content: '';
+  position: absolute;
+  left: 0.313rem;
+  top: 0.063rem;
+  width: 0.375rem;
+  height: 0.625rem;
+  border: solid white;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.checkbox:focus {
+  outline: none;
+  box-shadow: 0 0 0 4px rgba(0, 113, 227, 0.15);
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .fieldRow {
+    grid-template-columns: 1fr;
+  }
+
+  .checkboxGroup {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+}
+
+/* Smooth transitions for advanced section */
+.fieldSection {
+  animation: fadeIn 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

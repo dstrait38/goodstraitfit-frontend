@@ -1,0 +1,283 @@
+/* Backdrop */
+.menuBackdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+/* Menu container */
+.menu {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+  min-width: 240px;
+  max-width: 320px;
+  overflow: hidden;
+}
+
+/* Header */
+.menuHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  border-bottom: 1px solid #e5e5ea;
+  background: #f9fafb;
+}
+
+.menuTitle {
+  font-size: 14px;
+  font-weight: 600;
+  color: #1d1d1f;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 200px;
+}
+
+.closeButton {
+  background: none;
+  border: none;
+  font-size: 18px;
+  color: #86868b;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 4px;
+  transition: all 0.15s ease;
+  line-height: 1;
+}
+
+.closeButton:hover {
+  background: #e5e5ea;
+  color: #1d1d1f;
+}
+
+/* Content */
+.menuContent {
+  padding: 8px;
+}
+
+/* Move up/down section */
+.moveSection {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+/* Menu button */
+.menuButton {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 12px;
+  background: #f5f5f7;
+  border: 1px solid #e5e5ea;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #1d1d1f;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  font-family: inherit;
+}
+
+.menuButton:hover:not(:disabled) {
+  background: #e8e8ed;
+  border-color: #d2d2d7;
+}
+
+.menuButton:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.menuButton:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Icon */
+.icon {
+  font-size: 14px;
+}
+
+/* Dropdown section */
+.dropdownSection {
+  position: relative;
+  margin-top: 8px;
+}
+
+.dropdownTrigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  background: white;
+  border: 1px solid #e5e5ea;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #1d1d1f;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  font-family: inherit;
+}
+
+.dropdownTrigger:hover {
+  background: #f5f5f7;
+  border-color: #d2d2d7;
+}
+
+.chevron {
+  margin-left: auto;
+  font-size: 10px;
+  color: #86868b;
+}
+
+/* Dropdown menu */
+.dropdown {
+  margin-top: 4px;
+  border: 1px solid #e5e5ea;
+  border-radius: 8px;
+  background: white;
+  overflow: hidden;
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.dropdownItem {
+  width: 100%;
+  padding: 10px 12px;
+  background: none;
+  border: none;
+  border-bottom: 1px solid #f0f0f5;
+  font-size: 13px;
+  color: #1d1d1f;
+  cursor: pointer;
+  transition: background 0.15s ease;
+  text-align: left;
+  font-family: inherit;
+}
+
+.dropdownItem:last-child {
+  border-bottom: none;
+}
+
+.dropdownItem:hover {
+  background: #f5f5f7;
+}
+
+/* Day-grouped copy dropdown styles */
+.dayGroup {
+  border-bottom: 1px solid #f0f0f5;
+}
+
+.dayGroup:last-child {
+  border-bottom: none;
+}
+
+.dayHeader {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  background: #f9fafb;
+  border: none;
+  font-size: 13px;
+  font-weight: 600;
+  color: #1d1d1f;
+  cursor: pointer;
+  transition: background 0.15s ease;
+  text-align: left;
+  font-family: inherit;
+}
+
+.dayHeader:hover {
+  background: #f0f0f5;
+}
+
+.dayHeaderExpanded {
+  background: #e8f0fe;
+  color: #0071e3;
+}
+
+.dayHeaderExpanded:hover {
+  background: #dbe8fc;
+}
+
+.dayName {
+  flex: 1;
+}
+
+.workoutCount {
+  font-size: 11px;
+  font-weight: 500;
+  color: #86868b;
+}
+
+.dayHeaderExpanded .workoutCount {
+  color: #0071e3;
+  opacity: 0.7;
+}
+
+.chevronSmall {
+  font-size: 9px;
+  color: #86868b;
+  transition: transform 0.15s ease;
+}
+
+.dayHeaderExpanded .chevronSmall {
+  color: #0071e3;
+}
+
+/* Workouts within a day */
+.dayWorkouts {
+  background: white;
+  border-top: 1px solid #e8e8ed;
+}
+
+.workoutItem {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px 10px 24px; /* Extra left padding for visual hierarchy */
+  background: none;
+  border: none;
+  border-bottom: 1px solid #f0f0f5;
+  font-size: 13px;
+  color: #1d1d1f;
+  cursor: pointer;
+  transition: background 0.15s ease;
+  text-align: left;
+  font-family: inherit;
+}
+
+.workoutItem:last-child {
+  border-bottom: none;
+}
+
+.workoutItem:hover {
+  background: #f5f5f7;
+}
+
+.workoutName {
+  flex: 1;
+  font-weight: 500;
+}
+
+.weekLabel {
+  font-size: 11px;
+  color: #86868b;
+  margin-left: 8px;
+}

@@ -1,0 +1,17 @@
+.layout {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.main {
+  flex: 1;
+  /* No background here - handled by PageBackground */
+}
+
+/* Add padding at bottom for mobile nav */
+@media (max-width: 767px) {
+  .main {
+    padding-bottom: 80px;
+  }
+}

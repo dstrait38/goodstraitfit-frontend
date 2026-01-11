@@ -1,0 +1,529 @@
+/* My Exercises Page Styles - Brand Design */
+
+/* ============================================
+   Container & Layout
+   ============================================ */
+.container {
+  min-height: 100vh;
+  background: var(--gray-50);
+  padding-bottom: 2rem;
+}
+
+/* ============================================
+   Header
+   ============================================ */
+.header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.5rem;
+  background: white;
+  border-bottom: 1px solid var(--gray-200);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: var(--shadow-subtle);
+}
+
+.backButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: none;
+  background: var(--gray-100);
+  border-radius: 10px;
+  color: var(--gray-500);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  box-shadow: none;
+}
+
+.backButton:hover {
+  background: var(--gray-200);
+  color: var(--gray-900);
+  transform: none;
+  box-shadow: none;
+}
+
+.title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--gray-900);
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+
+.subtitle {
+  padding: 0.75rem 1.5rem;
+  margin: 0;
+  background: white;
+  border-bottom: 1px solid var(--gray-200);
+  color: var(--gray-600);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+/* ============================================
+   Search Bar
+   ============================================ */
+.searchBar {
+  position: relative;
+  padding: 1rem 1.5rem;
+  background: white;
+  border-bottom: 1px solid var(--gray-200);
+}
+
+.searchInput {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  background: var(--gray-50);
+  border: 1px solid var(--gray-300);
+  border-radius: 10px;
+  font-size: 1rem;
+  color: var(--gray-900);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.searchInput:focus {
+  outline: none;
+  border-color: var(--brand-blue);
+  box-shadow: var(--shadow-blue-focus);
+}
+
+.searchInput::placeholder {
+  color: var(--gray-400);
+}
+
+.clearButton {
+  position: absolute;
+  right: 2rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--gray-200);
+  border: none;
+  border-radius: 50%;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--gray-500);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  box-shadow: none;
+}
+
+.clearButton:hover {
+  background: var(--brand-error);
+  color: white;
+  transform: translateY(-50%) scale(1.05);
+  box-shadow: none;
+}
+
+/* ============================================
+   Error Banner
+   ============================================ */
+.errorBanner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1.5rem;
+  background: rgba(239, 68, 68, 0.08);
+  border-bottom: 1px solid rgba(239, 68, 68, 0.3);
+  color: var(--brand-error);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.errorBanner button {
+  padding: 0.375rem 0.75rem;
+  background: var(--brand-error);
+  border: none;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: white;
+  cursor: pointer;
+  transition: opacity var(--transition-fast);
+  box-shadow: none;
+}
+
+.errorBanner button:hover {
+  opacity: 0.9;
+}
+
+/* ============================================
+   Loading State
+   ============================================ */
+.loadingState {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 3rem;
+}
+
+.spinner {
+  width: 32px;
+  height: 32px;
+  border: 3px solid var(--gray-200);
+  border-top-color: var(--brand-blue);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ============================================
+   Main Content
+   ============================================ */
+.main {
+  padding: 1.5rem;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+/* ============================================
+   Empty State
+   ============================================ */
+.emptyState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 4rem 2rem;
+}
+
+.emptyIcon {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+  opacity: 0.5;
+}
+
+.emptyState h2 {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--gray-900);
+  margin: 0 0 0.5rem;
+  letter-spacing: -0.01em;
+}
+
+.emptyState p {
+  color: var(--gray-600);
+  margin: 0;
+  max-width: 400px;
+  line-height: 1.5;
+}
+
+/* ============================================
+   Exercise List
+   ============================================ */
+.exerciseList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+/* ============================================
+   Exercise Card
+   ============================================ */
+.exerciseCard {
+  background: white;
+  border: 1px solid var(--gray-200);
+  border-radius: 14px;
+  padding: 1rem;
+  transition: all var(--transition-normal);
+  box-shadow: var(--shadow-subtle);
+}
+
+.exerciseCard:hover {
+  border-color: var(--brand-blue-muted);
+  box-shadow: var(--shadow-card-hover);
+}
+
+/* Normal view */
+.exerciseInfo {
+  flex: 1;
+  min-width: 0;
+}
+
+.exerciseName {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--gray-900);
+  margin: 0 0 0.5rem;
+  letter-spacing: -0.01em;
+}
+
+.exerciseMeta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.typeBadge {
+  font-size: 0.625rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0.25rem 0.5rem;
+  border-radius: 6px;
+}
+
+.typeresistance {
+  background: var(--brand-yellow-light);
+  color: #B8860B;
+}
+
+.typecardio {
+  background: var(--brand-teal-light);
+  color: #0D9488;
+}
+
+.typetimed {
+  background: rgba(139, 92, 246, 0.12);
+  color: #7C3AED;
+}
+
+.useCount {
+  font-size: 0.75rem;
+  color: var(--gray-600);
+  font-weight: 500;
+}
+
+.lastUsed {
+  font-size: 0.75rem;
+  color: var(--gray-500);
+}
+
+/* ============================================
+   Exercise Actions
+   ============================================ */
+.exerciseActions {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.editButton,
+.deleteIconButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--gray-200);
+  background: white;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  color: var(--gray-500);
+  box-shadow: none;
+}
+
+.editButton:hover {
+  border-color: var(--brand-blue);
+  color: var(--brand-blue);
+  background: var(--brand-blue-light);
+  transform: none;
+  box-shadow: none;
+}
+
+.deleteIconButton:hover {
+  border-color: var(--brand-error);
+  color: var(--brand-error);
+  background: rgba(239, 68, 68, 0.08);
+  transform: none;
+  box-shadow: none;
+}
+
+/* ============================================
+   Edit Form
+   ============================================ */
+.editForm {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.editInput {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  background: var(--gray-50);
+  border: 1px solid var(--brand-blue);
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--gray-900);
+  transition: box-shadow var(--transition-fast);
+}
+
+.editInput:focus {
+  outline: none;
+  box-shadow: var(--shadow-blue-focus);
+}
+
+.editActions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.saveButton,
+.cancelButton {
+  flex: 1;
+  padding: 0.625rem 1rem;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  font-family: inherit;
+  border: none;
+}
+
+.saveButton {
+  background: var(--gradient-primary);
+  color: white;
+  box-shadow: var(--shadow-blue);
+}
+
+.saveButton:hover:not(:disabled) {
+  box-shadow: var(--shadow-blue-hover);
+  transform: translateY(-1px);
+}
+
+.saveButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.cancelButton {
+  background: white;
+  color: var(--gray-700);
+  border: 1px solid var(--gray-200);
+  box-shadow: none;
+}
+
+.cancelButton:hover:not(:disabled) {
+  background: var(--gray-100);
+  border-color: var(--gray-300);
+  transform: none;
+  box-shadow: none;
+}
+
+/* ============================================
+   Delete Confirmation
+   ============================================ */
+.deleteConfirm {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.deleteConfirm p {
+  margin: 0;
+  font-weight: 600;
+  color: var(--gray-900);
+}
+
+.deleteNote {
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: var(--gray-600);
+}
+
+.deleteActions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.deleteButton {
+  flex: 1;
+  padding: 0.625rem 1rem;
+  background: var(--brand-error);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  font-family: inherit;
+  box-shadow: 0 4px 14px rgba(239, 68, 68, 0.25);
+}
+
+.deleteButton:hover {
+  background: #DC2626;
+  box-shadow: 0 6px 20px rgba(239, 68, 68, 0.35);
+  transform: translateY(-1px);
+}
+
+/* ============================================
+   Summary
+   ============================================ */
+.summary {
+  text-align: center;
+  padding: 1rem;
+  margin-top: 1rem;
+  color: var(--gray-500);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+/* ============================================
+   Responsive Design
+   ============================================ */
+@media (max-width: 768px) {
+  .header {
+    padding: 1rem;
+  }
+
+  .subtitle {
+    padding: 0.75rem 1rem;
+    font-size: 0.8125rem;
+  }
+
+  .searchBar {
+    padding: 1rem;
+  }
+
+  .main {
+    padding: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .header {
+    padding: 0.75rem 1rem;
+  }
+
+  .title {
+    font-size: 1.125rem;
+  }
+
+  .subtitle {
+    font-size: 0.75rem;
+  }
+
+  .exerciseCard {
+    padding: 0.875rem;
+  }
+
+  .exerciseName {
+    font-size: 0.9375rem;
+  }
+
+  .exerciseMeta {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.375rem;
+  }
+}

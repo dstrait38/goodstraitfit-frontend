@@ -1,0 +1,52 @@
+.background {
+  min-height: 100vh;
+  transition: background 0.5s ease;
+}
+
+/* Morning (5am - 12pm): Warm sunrise - soft peach/coral fading to cream */
+.morning {
+  background: linear-gradient(
+    180deg,
+    #fff5eb 0%,
+    #ffe4d4 15%,
+    #ffeee4 40%,
+    #fdf8f5 70%,
+    var(--gray-50, #f9fafb) 100%
+  );
+}
+
+/* Afternoon (12pm - 5pm): Bright sky - light blue with subtle warmth */
+.afternoon {
+  background: linear-gradient(
+    180deg,
+    #e8f4fc 0%,
+    #dceefb 15%,
+    #eef6fc 40%,
+    #f5f9fc 70%,
+    var(--gray-50, #f9fafb) 100%
+  );
+}
+
+/* Evening (5pm - 9pm): Sunset warmth - peach/pink/lavender blend */
+.evening {
+  background: linear-gradient(
+    180deg,
+    #fce8e4 0%,
+    #f5e4ec 20%,
+    #ede4f2 45%,
+    #f5f2f8 70%,
+    var(--gray-50, #f9fafb) 100%
+  );
+}
+
+/* Night (9pm - 5am): Cool and calm - deep blue/purple undertones */
+.night {
+  background: linear-gradient(
+    180deg,
+    #e4e8f4 0%,
+    #dfe4f0 20%,
+    #e8eaf4 45%,
+    #f0f1f6 70%,
+    var(--gray-50, #f9fafb) 100%
+  );
+}

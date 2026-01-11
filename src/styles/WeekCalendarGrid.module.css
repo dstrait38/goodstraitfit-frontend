@@ -1,0 +1,216 @@
+/* Week container */
+.weekContainer {
+  margin-bottom: 24px;
+  min-width: 0; /* Allow container to shrink in flex context */
+  overflow: hidden;
+}
+
+/* Week card wrapper */
+.weekCard {
+  background: white;
+  border-radius: 16px;
+  padding: 28px;
+  box-shadow: 0 4px 24px rgba(15, 23, 42, 0.06);
+  border: 1px solid var(--gray-200);
+}
+
+/* Week header */
+.weekHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.headerLeft {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+/* Week number badge - blue gradient pill */
+.weekBadge {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--brand-blue) 0%, var(--brand-blue-dark) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  color: white;
+  font-size: 18px;
+  box-shadow: 0 4px 12px rgba(26, 143, 227, 0.3);
+}
+
+.weekInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.weekLabel {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--gray-800);
+  margin: 0;
+  cursor: pointer;
+  padding: 4px 8px;
+  margin-left: -8px;
+  border-radius: 6px;
+  transition: background-color 0.2s ease;
+}
+
+.weekLabel:hover {
+  background-color: var(--gray-100);
+}
+
+.weekPhase {
+  font-size: 13px;
+  color: var(--gray-400);
+  font-weight: 500;
+}
+
+.weekInput {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--gray-800);
+  padding: 4px 8px;
+  border: 1px solid var(--brand-blue);
+  border-radius: 6px;
+  outline: none;
+  background: white;
+  min-width: 150px;
+}
+
+.weekInput:focus {
+  box-shadow: 0 0 0 4px rgba(26, 143, 227, 0.15);
+}
+
+.headerRight {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+/* Duration selector */
+.durationSelector {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.durationLabel {
+  font-size: 13px;
+  color: var(--gray-500);
+  font-weight: 500;
+}
+
+.durationSelect {
+  padding: 10px 16px;
+  border: 1px solid var(--gray-200);
+  border-radius: 8px;
+  font-size: 14px;
+  font-family: inherit;
+  color: var(--gray-600);
+  background: var(--gray-50);
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.durationSelect:focus {
+  outline: none;
+  border-color: var(--brand-blue);
+}
+
+.menuButton {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  border: 1px solid var(--gray-200);
+  background: white;
+  color: var(--gray-400);
+  cursor: pointer;
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  box-shadow: none;
+}
+
+.menuButton:hover {
+  background-color: var(--gray-50);
+  color: var(--gray-600);
+  transform: none;
+  box-shadow: none;
+}
+
+.deleteButton {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  border: 1px solid var(--gray-200);
+  background: white;
+  color: var(--gray-400);
+  cursor: pointer;
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  box-shadow: none;
+}
+
+.deleteButton:hover {
+  background-color: rgba(239, 68, 68, 0.08);
+  border-color: rgba(239, 68, 68, 0.3);
+  color: var(--apple-error);
+  transform: none;
+  box-shadow: none;
+}
+
+/* Calendar grid - 7 columns for each day */
+.calendarGrid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 12px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 1200px) {
+  .calendarGrid {
+    gap: 8px;
+  }
+}
+
+@media (max-width: 768px) {
+  .weekCard {
+    padding: 20px 16px;
+  }
+
+  .weekHeader {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .headerRight {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .weekLabel {
+    font-size: 16px;
+  }
+
+  .weekBadge {
+    width: 38px;
+    height: 38px;
+    font-size: 16px;
+  }
+
+  .calendarGrid {
+    gap: 6px;
+  }
+}

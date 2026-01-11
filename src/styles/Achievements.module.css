@@ -1,0 +1,260 @@
+/* Achievements Component Styles */
+
+.container {
+  background: white;
+  border-radius: 16px;
+  border: 1px solid var(--gray-200);
+  overflow: hidden;
+}
+
+/* Header */
+.header {
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid var(--gray-200);
+  background: var(--gray-50);
+}
+
+.headerContent {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.75rem;
+}
+
+.title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--gray-900);
+  margin: 0;
+}
+
+.title svg {
+  color: #D97706;
+}
+
+.progress {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--gray-500);
+}
+
+/* Overall progress bar */
+.overallProgress {
+  height: 6px;
+  background: var(--gray-200);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.overallProgressFill {
+  height: 100%;
+  background: linear-gradient(90deg, #D97706 0%, #F59E0B 100%);
+  border-radius: 3px;
+  transition: width 0.5s ease;
+}
+
+/* Category Tabs */
+.categoryTabs {
+  display: flex;
+  gap: 0.5rem;
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid var(--gray-200);
+  overflow-x: auto;
+}
+
+.categoryTab {
+  padding: 0.5rem 1rem;
+  background: var(--gray-100);
+  border: 1px solid var(--gray-200);
+  border-radius: 20px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--gray-600);
+  cursor: pointer;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+  font-family: inherit;
+}
+
+.categoryTab:hover {
+  background: var(--gray-200);
+  color: var(--gray-800);
+}
+
+.categoryTabActive {
+  background: var(--brand-blue);
+  border-color: var(--brand-blue);
+  color: white;
+}
+
+.categoryTabActive:hover {
+  background: var(--brand-blue);
+  color: white;
+}
+
+/* Achievement Grid */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1rem;
+  padding: 1.5rem;
+}
+
+/* Achievement Card */
+.card {
+  position: relative;
+  display: flex;
+  gap: 1rem;
+  padding: 1.25rem;
+  border-radius: 12px;
+  border: 1px solid var(--gray-200);
+  transition: all 0.2s ease;
+}
+
+.cardLocked {
+  background: var(--gray-50);
+}
+
+.cardLocked .cardTitle,
+.cardLocked .cardDescription {
+  color: var(--gray-400);
+}
+
+.cardUnlocked {
+  background: linear-gradient(
+    135deg,
+    rgba(249, 200, 70, 0.08) 0%,
+    rgba(217, 119, 6, 0.06) 100%
+  );
+  border-color: rgba(217, 119, 6, 0.2);
+}
+
+.cardUnlocked:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(217, 119, 6, 0.1);
+}
+
+/* Icon */
+.iconWrapper {
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  background: var(--gray-200);
+}
+
+.iconUnlocked {
+  background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%);
+}
+
+.icon {
+  color: white;
+}
+
+.lockIcon {
+  color: var(--gray-400);
+}
+
+/* Card Content */
+.cardContent {
+  flex: 1;
+  min-width: 0;
+}
+
+.cardTitle {
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--gray-900);
+  margin: 0 0 0.25rem;
+}
+
+.cardDescription {
+  font-size: 0.8125rem;
+  color: var(--gray-500);
+  margin: 0 0 0.75rem;
+  line-height: 1.4;
+}
+
+/* Progress */
+.cardProgress {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.progressBar {
+  flex: 1;
+  height: 6px;
+  background: var(--gray-200);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.progressFill {
+  height: 100%;
+  background: var(--brand-blue);
+  border-radius: 3px;
+  transition: width 0.3s ease;
+}
+
+.cardUnlocked .progressFill {
+  background: linear-gradient(90deg, #D97706 0%, #F59E0B 100%);
+}
+
+.progressText {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--gray-500);
+  white-space: nowrap;
+}
+
+/* Unlocked Badge */
+.unlockedBadge {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  padding: 0.25rem 0.625rem;
+  background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%);
+  color: white;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  border-radius: 4px;
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+  .grid {
+    grid-template-columns: 1fr;
+    padding: 1rem;
+  }
+
+  .categoryTabs {
+    padding: 0.75rem 1rem;
+  }
+
+  .header {
+    padding: 1rem;
+  }
+
+  .card {
+    padding: 1rem;
+  }
+
+  .iconWrapper {
+    width: 40px;
+    height: 40px;
+  }
+
+  .iconWrapper svg {
+    width: 20px;
+    height: 20px;
+  }
+}

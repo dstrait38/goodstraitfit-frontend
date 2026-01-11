@@ -1,0 +1,478 @@
+/* Brand-styled program builder */
+.builderContainer {
+  min-height: 100vh;
+  background: linear-gradient(135deg, var(--gray-50) 0%, var(--brand-blue-light) 100%);
+  display: flex;
+  flex-direction: column;
+}
+
+/* Header */
+.header {
+  background: white;
+  border-bottom: 1px solid var(--gray-200);
+  padding: 16px 32px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.headerLeft {
+  display: flex;
+  align-items: flex-start;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.backButton {
+  background: none;
+  border: none;
+  color: var(--brand-blue);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  box-shadow: none;
+  transition: opacity 0.2s;
+}
+
+.backButton:hover {
+  opacity: 0.8;
+  transform: none;
+  box-shadow: none;
+}
+
+.programName {
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--gray-900);
+  margin: 0;
+  letter-spacing: -0.5px;
+}
+
+.headerSubtext {
+  font-size: 15px;
+  color: var(--gray-500);
+  margin: 0;
+  font-weight: 400;
+}
+
+.headerRight {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.previewButton {
+  padding: 12px 24px;
+  border-radius: 10px;
+  border: 2px solid var(--gray-200);
+  background: white;
+  color: var(--gray-600);
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  box-shadow: none;
+  transition: all 0.2s;
+}
+
+.previewButton:hover {
+  border-color: var(--gray-300);
+  background: var(--gray-50);
+  transform: none;
+  box-shadow: none;
+}
+
+.startButton {
+  padding: 12px 24px;
+  border-radius: 10px;
+  border: none;
+  background: var(--gradient-primary);
+  color: white;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  box-shadow: var(--shadow-blue);
+  transition: all 0.2s;
+}
+
+.startButton:hover {
+  box-shadow: var(--shadow-blue-hover);
+  transform: translateY(-1px);
+}
+
+/* Settings bar for multi-week scheduling - fixed at bottom */
+.settingsBar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: white;
+  border-top: 1px solid var(--gray-200);
+  padding: 16px 32px;
+  z-index: 50;
+  box-shadow: 0 -4px 20px rgba(15, 23, 42, 0.05);
+}
+
+.settingsBarContent {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+}
+
+.settingsBarLabel {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--gray-600);
+}
+
+.settingGroup {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.settingLabel {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--gray-500);
+}
+
+.settingsDivider {
+  width: 1px;
+  height: 24px;
+  background: var(--gray-200);
+}
+
+.dateInput {
+  padding: 10px 14px;
+  border: 1px solid var(--gray-200);
+  border-radius: 8px;
+  font-size: 14px;
+  font-family: inherit;
+  color: var(--gray-700);
+  background: var(--gray-50);
+  font-weight: 500;
+}
+
+.dateInput:focus {
+  outline: none;
+  border-color: var(--brand-blue);
+  box-shadow: var(--shadow-blue-focus);
+}
+
+.toggleLabel {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.toggleCheckbox {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--brand-blue);
+  cursor: pointer;
+}
+
+.toggleText {
+  font-size: 14px;
+  color: var(--gray-600);
+  font-weight: 500;
+}
+
+.savingIndicator {
+  font-size: 14px;
+  color: var(--gray-400);
+  font-weight: 500;
+}
+
+/* Split view layout */
+.splitView {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+  width: 100%;
+  padding: 32px;
+  gap: 24px;
+}
+
+.editorPanel {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding-bottom: 80px; /* Space for fixed settings bar */
+  min-width: 0; /* Critical: allows flex item to shrink below content size */
+}
+
+.previewPanel {
+  width: 280px;
+  flex-shrink: 0;
+  position: sticky;
+  top: 100px;
+  height: fit-content;
+  max-height: calc(100vh - 132px);
+  overflow-y: auto;
+}
+
+/* Preview header */
+.previewHeader {
+  margin-bottom: 16px;
+}
+
+.previewHeader h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--gray-800);
+}
+
+/* Editor content */
+.editorContent {
+  max-width: 100%;
+}
+
+.emptyState {
+  text-align: center;
+  padding: 80px 24px;
+}
+
+.emptyIcon {
+  font-size: 64px;
+  margin-bottom: 16px;
+}
+
+.emptyState h2 {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--gray-800);
+  margin: 0 0 12px 0;
+}
+
+.emptyState p {
+  font-size: 16px;
+  color: var(--gray-500);
+  margin: 0 0 32px 0;
+  line-height: 1.5;
+}
+
+.addButton {
+  background: var(--gradient-primary);
+  color: white;
+  border: none;
+  padding: 14px 28px;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: var(--shadow-blue);
+  transition: all 0.2s;
+  font-family: inherit;
+}
+
+.addButton:hover {
+  box-shadow: var(--shadow-blue-hover);
+  transform: translateY(-1px);
+}
+
+.addWeekButton {
+  width: 100%;
+  margin-top: 16px;
+  padding: 20px;
+  border-radius: 14px;
+  border: 2px dashed var(--gray-300);
+  background: rgba(255, 255, 255, 0.6);
+  color: var(--gray-500);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: inherit;
+  box-shadow: none;
+}
+
+.addWeekButton:hover {
+  border-color: var(--brand-blue);
+  color: var(--brand-blue);
+  background: rgba(26, 143, 227, 0.05);
+  transform: none;
+  box-shadow: none;
+}
+
+.addWeekButton span {
+  font-size: 18px;
+}
+
+/* Loading and error states */
+.loadingContainer,
+.errorContainer {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  text-align: center;
+  background: linear-gradient(135deg, var(--gray-50) 0%, var(--brand-blue-light) 100%);
+}
+
+.spinner {
+  width: 48px;
+  height: 48px;
+  border: 3px solid var(--gray-200);
+  border-top-color: var(--brand-blue);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 16px;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.errorContainer h2 {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--gray-800);
+  margin: 0 0 8px 0;
+}
+
+.errorContainer p {
+  color: var(--gray-500);
+  margin: 0 0 24px 0;
+}
+
+/* Responsive design */
+@media (max-width: 1024px) {
+  .splitView {
+    padding: 24px 16px;
+    gap: 16px;
+  }
+
+  .previewPanel {
+    width: 240px;
+  }
+}
+
+@media (max-width: 768px) {
+  .previewPanel {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .header {
+    padding: 12px 16px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .programName {
+    font-size: 22px;
+  }
+
+  .headerRight {
+    width: 100%;
+    justify-content: flex-end;
+  }
+
+  .settingsBar {
+    padding: 12px 16px;
+  }
+
+  .settingsBarContent {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .emptyState {
+    padding: 48px 16px;
+  }
+
+  .emptyState h2 {
+    font-size: 24px;
+  }
+
+  .emptyState p {
+    font-size: 15px;
+  }
+}
+
+/* Skeleton loaders for smooth loading state */
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+.skeletonTitle {
+  width: 200px;
+  height: 24px;
+  background: linear-gradient(90deg, var(--gray-100) 0%, var(--gray-50) 20%, var(--gray-100) 40%, var(--gray-100) 100%);
+  background-size: 1000px 100%;
+  border-radius: 6px;
+  animation: shimmer 2s ease-in-out infinite;
+}
+
+.skeletonCard {
+  width: 100%;
+  height: 200px;
+  background: linear-gradient(90deg, var(--gray-100) 0%, white 20%, var(--gray-100) 40%, var(--gray-100) 100%);
+  background-size: 1000px 100%;
+  border-radius: 16px;
+  margin-bottom: 20px;
+  animation: shimmer 2s ease-in-out infinite;
+}
+
+.skeletonPreview {
+  width: 100%;
+  height: 400px;
+  background: linear-gradient(90deg, var(--gray-100) 0%, white 20%, var(--gray-100) 40%, var(--gray-100) 100%);
+  background-size: 1000px 100%;
+  border-radius: 20px;
+  animation: shimmer 2s ease-in-out infinite;
+}
+
+/* Drag overlay for drag-and-drop */
+.dragOverlay {
+  background: white;
+  padding: 12px 16px;
+  border-radius: 10px;
+  box-shadow: 0 8px 32px rgba(15, 23, 42, 0.2);
+  border: 2px solid var(--brand-blue);
+  cursor: grabbing;
+}
+
+.dragOverlayContent {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.dragOverlayName {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--gray-800);
+}
+
+.dragOverlayCount {
+  font-size: 12px;
+  color: var(--gray-500);
+}

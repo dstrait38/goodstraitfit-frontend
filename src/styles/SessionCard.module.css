@@ -1,0 +1,239 @@
+/* Session card container */
+.sessionCard {
+  background: white;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+  border-left: 4px solid var(--brand-blue);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.sessionCard:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.1);
+}
+
+/* Dragging state */
+.sessionCard.isDragging {
+  opacity: 0.5;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.15);
+  cursor: grabbing;
+}
+
+/* Card header */
+.cardHeader {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 10px;
+}
+
+.sessionName {
+  flex: 1;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--gray-800);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+  line-height: 1.3;
+}
+
+.nameInput {
+  flex: 1;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--gray-800);
+  padding: 2px 4px;
+  border: 1px solid var(--brand-blue);
+  border-radius: 4px;
+  outline: none;
+  background: white;
+  min-width: 0;
+}
+
+.deleteButton {
+  background: none;
+  border: none;
+  color: var(--gray-400);
+  font-size: 14px;
+  font-weight: 300;
+  cursor: pointer;
+  padding: 2px 4px;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+  line-height: 1;
+  opacity: 0;
+  flex-shrink: 0;
+  box-shadow: none;
+}
+
+.sessionCard:hover .deleteButton {
+  opacity: 1;
+}
+
+/* Drag handle visibility */
+.dragHandle {
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.sessionCard:hover .dragHandle {
+  opacity: 1;
+}
+
+/* Copy button */
+.copyButton {
+  background: none;
+  border: none;
+  color: var(--gray-400);
+  font-size: 14px;
+  cursor: pointer;
+  padding: 2px 4px;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+  line-height: 1;
+  opacity: 0;
+  flex-shrink: 0;
+  box-shadow: none;
+}
+
+.sessionCard:hover .copyButton {
+  opacity: 1;
+}
+
+.copyButton:hover {
+  background-color: rgba(26, 143, 227, 0.1);
+  color: var(--brand-blue);
+  transform: none;
+  box-shadow: none;
+}
+
+.deleteButton:hover {
+  background-color: rgba(239, 68, 68, 0.08);
+  color: var(--apple-error);
+  transform: none;
+  box-shadow: none;
+}
+
+/* Card content - clickable area */
+.cardContent {
+  padding: 0 10px 10px;
+  cursor: pointer;
+}
+
+/* Exercise type badge */
+.typeBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 10px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.typeBadge.strength,
+.typeBadge.resistance {
+  background: var(--type-resistance-bg);
+  color: var(--type-resistance-text);
+}
+
+.typeBadge.cardio {
+  background: var(--type-cardio-bg);
+  color: var(--type-cardio-text);
+}
+
+.typeBadge.timed {
+  background: var(--type-timed-bg);
+  color: var(--type-timed-text);
+}
+
+.typeBadge.stretch {
+  background: var(--type-stretch-bg);
+  color: var(--type-stretch-text);
+}
+
+/* Exercise types row */
+.exerciseTypes {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 6px;
+}
+
+.typeIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.typeIconSvg {
+  width: 12px;
+  height: 12px;
+  color: var(--apple-blue);
+  stroke-width: 2;
+}
+
+.typeIconFallback {
+  font-size: 12px;
+  color: var(--gray-400);
+}
+
+/* Exercise count */
+.exerciseCount {
+  font-size: 11px;
+  color: var(--gray-500);
+  margin-bottom: 6px;
+}
+
+/* Exercise preview list */
+.exercisePreview {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.exerciseName {
+  font-size: 10px;
+  color: var(--gray-400);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  line-height: 1.4;
+}
+
+
+/* Empty state */
+.emptyState {
+  font-size: 10px;
+  color: var(--gray-400);
+  text-align: center;
+  padding: 8px 0;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .cardHeader {
+    padding: 8px;
+  }
+
+  .sessionName {
+    font-size: 11px;
+  }
+
+  .cardContent {
+    padding: 0 8px 8px;
+  }
+
+  .exerciseCount,
+  .exerciseName,
+  .emptyState {
+    font-size: 9px;
+  }
+
+  .typeBadge {
+    font-size: 9px;
+  }
+}

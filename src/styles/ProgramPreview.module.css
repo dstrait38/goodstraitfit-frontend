@@ -1,0 +1,449 @@
+/* Preview container - Blue gradient sidebar */
+.previewContainer {
+  background: linear-gradient(135deg, var(--brand-blue) 0%, var(--brand-blue-dark) 100%);
+  border-radius: 20px;
+  padding: 24px;
+  color: white;
+  box-shadow: 0 8px 32px rgba(26, 143, 227, 0.25);
+}
+
+/* Header */
+.previewHeader {
+  font-size: 13px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.7);
+  letter-spacing: 1px;
+  margin: 0 0 20px;
+  text-transform: uppercase;
+}
+
+/* Animated Stats section */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.stat {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 12px;
+  padding: 16px 8px;
+  text-align: center;
+  backdrop-filter: blur(10px);
+  cursor: default;
+  transition: transform var(--transition-normal);
+  border: none;
+  min-width: 0; /* Ensures equal grid columns regardless of content */
+}
+
+.stat:hover {
+  transform: translateY(-2px);
+}
+
+.statIcon {
+  display: none;
+}
+
+.statValue {
+  display: block;
+  font-size: 28px;
+  font-weight: 800;
+  color: white;
+  margin-bottom: 4px;
+  line-height: 1;
+}
+
+.statValue.sessions {
+  color: var(--brand-yellow);
+}
+
+.statValue.exercises {
+  color: var(--brand-teal);
+}
+
+.statLabel {
+  display: block;
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.6);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-weight: 600;
+  margin-top: 4px;
+}
+
+/* Progress Ring / Completion Badge */
+.completionBadge {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  padding: 20px;
+  margin-bottom: 24px;
+  border: none;
+}
+
+.completionRing {
+  position: relative;
+  width: 64px;
+  height: 64px;
+  flex-shrink: 0;
+}
+
+.completionRing svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.completionBackground {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.15);
+  stroke-width: 6;
+}
+
+.completionProgress {
+  fill: none;
+  stroke: var(--brand-yellow);
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+
+.completionText {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 16px;
+  font-weight: 800;
+  color: white;
+}
+
+.completionInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.completionLabel {
+  font-size: 14px;
+  font-weight: 700;
+  color: white;
+}
+
+.completionHint {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+/* View Mode Toggle */
+.viewToggle {
+  display: flex;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  padding: 4px;
+  margin-bottom: 20px;
+}
+
+.toggleButton {
+  flex: 1;
+  background: none;
+  border: none;
+  padding: 8px 16px;
+  font-size: 13px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.6);
+  cursor: pointer;
+  border-radius: 6px;
+  transition: all var(--transition-normal);
+  font-family: inherit;
+  box-shadow: none;
+}
+
+.toggleButton:hover {
+  color: white;
+  transform: none;
+  box-shadow: none;
+}
+
+.toggleButton.active {
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+  box-shadow: none;
+}
+
+/* Session List Header */
+.sessionListHeader {
+  font-size: 11px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.5);
+  margin: 0 0 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Structure View */
+.structure {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.previewWeek {
+  background: transparent;
+  border-radius: 10px;
+  border: none;
+  overflow: visible;
+}
+
+.weekHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding: 8px 0;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  box-shadow: none;
+}
+
+.weekHeader:hover {
+  background-color: transparent;
+}
+
+.weekLabel {
+  font-size: 12px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.5);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.weekToggle {
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.4);
+  transition: transform var(--transition-normal);
+}
+
+.sessionsList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  overflow: hidden;
+}
+
+.previewSession {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  padding: 12px;
+  cursor: pointer;
+  transition: all var(--transition-normal);
+  border: none;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  backdrop-filter: blur(10px);
+}
+
+.previewSession:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.previewSession.highlighted {
+  background: rgba(255, 255, 255, 0.2);
+  border: none;
+}
+
+/* Session color bar */
+.sessionColorBar {
+  width: 4px;
+  height: 32px;
+  border-radius: 2px;
+  background: var(--brand-yellow);
+  flex-shrink: 0;
+}
+
+.sessionColorBar.cardio {
+  background: var(--brand-teal);
+}
+
+.sessionInfo {
+  flex: 1;
+}
+
+.sessionName {
+  font-size: 13px;
+  font-weight: 600;
+  color: white;
+  margin-bottom: 2px;
+}
+
+.exerciseCount {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.scheduledDays {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.5);
+  margin-top: 0;
+  font-weight: 400;
+}
+
+/* Calendar View */
+.calendarView {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  padding: 12px;
+  border: none;
+  overflow: hidden;
+}
+
+.calendarGrid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  margin-bottom: 12px;
+}
+
+.calendarDay {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 4px;
+  border-radius: 8px;
+  transition: transform var(--transition-normal);
+}
+
+.calendarDay:hover {
+  transform: scale(1.03);
+}
+
+.calendarDay.hasSession {
+  background: var(--brand-yellow);
+}
+
+.calendarDay.restDay {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.dayLabel {
+  font-size: 9px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0;
+  margin-bottom: 2px;
+}
+
+.hasSession .dayLabel {
+  color: rgba(0, 0, 0, 0.6);
+}
+
+.restDay .dayLabel {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.sessionCount {
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.hasSession .sessionCount {
+  color: var(--gray-900);
+}
+
+.restDay .sessionCount {
+  color: rgba(255, 255, 255, 0.3);
+}
+
+.calendarLegend {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.legendItem {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.legendDot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.hasSessionDot {
+  background: var(--brand-yellow);
+}
+
+.restDayDot {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* Motivational Footer - Yellow card */
+.motivationalCard {
+  margin-top: 24px;
+  padding: 16px;
+  background: linear-gradient(135deg, var(--brand-yellow) 0%, #F5B800 100%);
+  border-radius: 12px;
+  text-align: center;
+  color: var(--gray-900);
+}
+
+.motivationalIcon {
+  font-size: 20px;
+  margin-bottom: 6px;
+}
+
+.motivationalTitle {
+  font-size: 14px;
+  font-weight: 700;
+  margin: 0 0 2px;
+}
+
+.motivationalSubtitle {
+  font-size: 12px;
+  color: rgba(0, 0, 0, 0.6);
+  margin: 0;
+}
+
+/* Empty State */
+.previewEmpty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 300px;
+  padding: 48px 24px;
+}
+
+.emptyContent {
+  text-align: center;
+}
+
+.emptyIcon {
+  font-size: 48px;
+  margin-bottom: 16px;
+}
+
+.emptyTitle {
+  font-size: 16px;
+  font-weight: 600;
+  color: white;
+  margin: 0 0 8px 0;
+}
+
+.emptyHint {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.6);
+  margin: 0;
+}

@@ -1,0 +1,47 @@
+.daySelector {
+  display: flex;
+  gap: 6px;
+}
+
+.dayButton {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1.5px solid var(--color-border-default);
+  background: white;
+  color: var(--apple-dark-gray);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--transition-normal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: inherit;
+}
+
+.dayButton:hover:not(:disabled) {
+  border-color: var(--apple-blue);
+  color: var(--apple-blue);
+}
+
+.dayButton.selected {
+  background: var(--apple-blue);
+  border-color: var(--apple-blue);
+  color: white;
+}
+
+.dayButton.selected:hover:not(:disabled) {
+  background: var(--apple-blue-hover);
+  border-color: var(--apple-blue-hover);
+}
+
+.dayButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.dayButton:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 4px rgba(0, 113, 227, 0.15);
+}

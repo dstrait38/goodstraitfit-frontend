@@ -1,0 +1,347 @@
+/* Session Replay Component Styles */
+
+.container {
+  background: white;
+  border: 1px solid var(--gray-200);
+  border-radius: 14px;
+  padding: 1rem;
+  animation: fadeIn var(--duration-normal) var(--ease-out);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.headerIcon {
+  color: var(--brand-blue);
+}
+
+.title {
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--gray-900);
+  margin: 0;
+  flex: 1;
+}
+
+/* Time Summary */
+.timeSummary {
+  display: flex;
+  gap: 1rem;
+  padding: 0.75rem 1rem;
+  background: var(--gray-50);
+  border-radius: 10px;
+  margin-bottom: 1rem;
+}
+
+.timeItem {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  flex: 1;
+}
+
+.timeValue {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--gray-900);
+  font-variant-numeric: tabular-nums;
+}
+
+.timeLabel {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--gray-500);
+}
+
+/* Timeline */
+.timeline {
+  position: relative;
+  padding-left: 1.5rem;
+  margin: 1rem 0;
+}
+
+.timelineTrack {
+  position: absolute;
+  left: 0.5rem;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--gray-200);
+  border-radius: 1px;
+}
+
+.exerciseBlock {
+  position: relative;
+  padding: 0.75rem 0;
+}
+
+.exerciseBlock:not(:last-child) {
+  border-bottom: 1px dashed var(--gray-200);
+}
+
+.blockDot {
+  position: absolute;
+  left: -1.25rem;
+  top: 0.875rem;
+  width: 10px;
+  height: 10px;
+  background: var(--brand-blue);
+  border-radius: 50%;
+  border: 2px solid white;
+  box-shadow: 0 0 0 2px var(--brand-blue);
+}
+
+.blockHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.375rem;
+}
+
+.blockName {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--gray-900);
+}
+
+.blockMeta {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  color: var(--gray-500);
+}
+
+.blockDuration {
+  font-variant-numeric: tabular-nums;
+}
+
+.blockRPE {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.125rem 0.375rem;
+  background: rgba(147, 51, 234, 0.1);
+  color: #7C3AED;
+  border-radius: 4px;
+  font-weight: 600;
+}
+
+.blockSets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  margin-top: 0.5rem;
+}
+
+.setChip {
+  padding: 0.25rem 0.5rem;
+  background: var(--gray-100);
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--gray-700);
+  font-variant-numeric: tabular-nums;
+}
+
+.setChipPR {
+  background: rgba(234, 179, 8, 0.15);
+  color: #B45309;
+}
+
+/* Rest Period */
+.restPeriod {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0;
+  margin-left: -0.25rem;
+}
+
+.restDot {
+  width: 6px;
+  height: 6px;
+  background: var(--gray-300);
+  border-radius: 50%;
+}
+
+.restLabel {
+  font-size: 0.6875rem;
+  font-weight: 500;
+  color: var(--gray-400);
+  font-style: italic;
+}
+
+/* RPE Trend */
+.rpeTrend {
+  margin-top: 1.25rem;
+}
+
+.trendHeader {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.trendTitle {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--gray-500);
+  margin: 0;
+}
+
+.trendChart {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.5rem;
+  height: 60px;
+  padding: 0.5rem;
+  background: var(--gray-50);
+  border-radius: 10px;
+}
+
+.trendBar {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.trendBarFill {
+  width: 100%;
+  min-height: 4px;
+  max-height: 48px;
+  background: linear-gradient(180deg, #7C3AED 0%, #A78BFA 100%);
+  border-radius: 4px 4px 0 0;
+  transition: height var(--duration-normal) var(--ease-out);
+}
+
+.trendBarLabel {
+  font-size: 0.625rem;
+  font-weight: 600;
+  color: var(--gray-500);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+/* Insights */
+.insights {
+  margin-top: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.insightCard {
+  display: flex;
+  gap: 0.625rem;
+  padding: 0.625rem 0.75rem;
+  border-radius: 10px;
+  background: var(--gray-50);
+  border: 1px solid transparent;
+}
+
+.insightIcon {
+  flex-shrink: 0;
+  margin-top: 0.125rem;
+}
+
+.insightMessage {
+  font-size: 0.8125rem;
+  color: var(--gray-700);
+  line-height: 1.4;
+  margin: 0;
+}
+
+.insightInfo {
+  background: rgba(59, 130, 246, 0.06);
+  border-color: rgba(59, 130, 246, 0.2);
+}
+
+.insightInfo .insightIcon {
+  color: var(--brand-blue);
+}
+
+.insightWarning {
+  background: rgba(245, 158, 11, 0.06);
+  border-color: rgba(245, 158, 11, 0.2);
+}
+
+.insightWarning .insightIcon {
+  color: var(--brand-warning);
+}
+
+.insightPositive {
+  background: rgba(34, 197, 94, 0.06);
+  border-color: rgba(34, 197, 94, 0.2);
+}
+
+.insightPositive .insightIcon {
+  color: var(--brand-success);
+}
+
+/* Toggle Button */
+.toggleButton {
+  width: 100%;
+  padding: 0.625rem;
+  background: transparent;
+  border: none;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--brand-blue);
+  cursor: pointer;
+  transition: color var(--duration-fast);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  box-shadow: none;
+}
+
+.toggleButton:hover {
+  color: var(--brand-blue-dark);
+  transform: none;
+  box-shadow: none;
+}
+
+.toggleIcon {
+  transition: transform var(--duration-fast);
+}
+
+.toggleIconExpanded {
+  transform: rotate(180deg);
+}
+
+/* Empty State */
+.emptyState {
+  text-align: center;
+  padding: 1.5rem;
+  color: var(--gray-500);
+}
+
+.emptyIcon {
+  margin-bottom: 0.5rem;
+  opacity: 0.5;
+}
+
+.emptyText {
+  font-size: 0.875rem;
+  margin: 0;
+}

@@ -1,0 +1,137 @@
+/* Program Insights Component Styles */
+
+.container {
+  background: white;
+  border: 1px solid var(--gray-200);
+  border-radius: 14px;
+  padding: 1rem;
+  animation: fadeIn var(--duration-normal) var(--ease-out);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.headerIcon {
+  color: var(--brand-blue);
+}
+
+.title {
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--gray-900);
+  margin: 0;
+  flex: 1;
+}
+
+.badge {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  padding: 0.25rem 0.5rem;
+  background: rgba(239, 68, 68, 0.1);
+  color: var(--brand-error);
+  border-radius: 6px;
+}
+
+.badgeSuggestion {
+  background: rgba(245, 158, 11, 0.1);
+  color: var(--brand-warning);
+}
+
+/* Insight List */
+.insightList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+}
+
+/* Insight Card */
+.insightCard {
+  display: flex;
+  gap: 0.75rem;
+  padding: 0.75rem;
+  border-radius: 10px;
+  transition: all var(--duration-fast) var(--ease-out);
+}
+
+.insightCard:hover {
+  transform: translateX(2px);
+}
+
+/* Type Styles */
+.warning {
+  background: rgba(239, 68, 68, 0.06);
+  border: 1px solid rgba(239, 68, 68, 0.2);
+}
+
+.warning .insightIcon {
+  color: var(--brand-error);
+}
+
+.suggestion {
+  background: rgba(245, 158, 11, 0.06);
+  border: 1px solid rgba(245, 158, 11, 0.2);
+}
+
+.suggestion .insightIcon {
+  color: var(--brand-warning);
+}
+
+.positive {
+  background: rgba(34, 197, 94, 0.06);
+  border: 1px solid rgba(34, 197, 94, 0.2);
+}
+
+.positive .insightIcon {
+  color: var(--brand-success);
+}
+
+/* Insight Icon */
+.insightIcon {
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: white;
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+
+/* Insight Content */
+.insightContent {
+  flex: 1;
+  min-width: 0;
+}
+
+.insightHeader {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.25rem;
+}
+
+.insightTitle {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--gray-900);
+}
+
+.categoryIcon {
+  color: var(--gray-400);
+}
+
+.insightDesc {
+  font-size: 0.8125rem;
+  color: var(--gray-600);
+  margin: 0;
+  line-height: 1.4;
+}

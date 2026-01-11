@@ -1,0 +1,184 @@
+.nav {
+  width: 100%;
+  padding: 0;
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  box-sizing: border-box;
+  border-bottom: 1px solid var(--gray-200);
+  height: 64px;
+}
+
+.nav > div {
+  max-width: var(--container-width-xl);
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 var(--container-padding);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.left {
+  display: flex;
+  align-items: center;
+  gap: 3rem;
+}
+
+.navLinks {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+.right {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.logo {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--gray-900);
+  text-decoration: none;
+  letter-spacing: -0.02em;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.logoIcon {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, var(--brand-blue) 0%, var(--brand-blue-dark) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.link {
+  color: var(--gray-600);
+  font-weight: 500;
+  padding: 0.5rem 0;
+  text-decoration: none;
+  transition: color 0.2s ease;
+  font-size: 0.9rem;
+  position: relative;
+}
+
+.link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(135deg, var(--brand-blue) 0%, var(--brand-blue-dark) 100%);
+  transition: width 0.2s ease;
+  border-radius: 1px;
+}
+
+.link:hover {
+  color: var(--brand-blue);
+  text-decoration: none;
+}
+
+.link:hover::after {
+  width: 100%;
+}
+
+.link.active {
+  color: var(--brand-blue);
+}
+
+.link.active::after {
+  width: 100%;
+}
+
+.signUpButton {
+  background: linear-gradient(135deg, var(--brand-blue) 0%, var(--brand-blue-dark) 100%);
+  color: white;
+  font-weight: 600;
+  padding: 0.5rem 1.25rem;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  border: none;
+  cursor: pointer;
+  font-size: 0.9rem;
+  box-shadow: 0 2px 8px rgba(26, 143, 227, 0.25);
+}
+
+.signUpButton:hover {
+  box-shadow: 0 4px 12px rgba(26, 143, 227, 0.35);
+  transform: translateY(-1px);
+}
+
+.logoutButton {
+  background-color: transparent;
+  color: var(--brand-blue);
+  border: 2px solid var(--brand-blue);
+  font-weight: 600;
+  padding: 0.45rem 1.25rem;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  cursor: pointer;
+  font-size: 0.9rem;
+  box-shadow: none;
+}
+
+.logoutButton:hover {
+  background-color: var(--brand-blue-light);
+  transform: none;
+  box-shadow: none;
+}
+
+.userName {
+  font-weight: 600;
+  color: var(--gray-700);
+  font-size: 0.9rem;
+}
+
+/* Responsive navbar */
+@media (max-width: 768px) {
+  .nav > div {
+    padding: 0 20px;
+  }
+
+  .left {
+    gap: 1.5rem;
+  }
+
+  .navLinks {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .userName {
+    display: none;
+  }
+
+  .logo {
+    font-size: 1.1rem;
+  }
+
+  .logoIcon {
+    width: 24px;
+    height: 24px;
+    font-size: 12px;
+  }
+}

@@ -1,0 +1,556 @@
+/* Landing Page Styles - Apple-Inspired Design */
+
+.page {
+  background: var(--gray-50);
+}
+
+/* ========================================
+   Hero Section
+   ======================================== */
+
+.hero {
+  min-height: min(100vh, 800px);
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  background: var(--gray-50);
+  color: var(--gray-900);
+  box-sizing: border-box;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+
+.heroContainer {
+  height: 100%;
+  padding-top: 60px;
+  padding-bottom: 40px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+}
+
+.heroContent {
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.textContent {
+  flex: 1;
+  text-align: left;
+  max-width: 600px;
+}
+
+.imageContent {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* App Preview Mockup */
+.appPreview {
+  animation: fadeInUp 0.8s ease-out 0.3s both;
+}
+
+.previewPhone {
+  width: 280px;
+  background: white;
+  border-radius: 32px;
+  padding: 12px;
+  box-shadow:
+    0 25px 50px -12px rgba(0, 0, 0, 0.15),
+    0 0 0 1px rgba(0, 0, 0, 0.05);
+  transform: perspective(1000px) rotateY(-5deg) rotateX(2deg);
+  transition: transform 0.4s ease;
+}
+
+.previewPhone:hover {
+  transform: perspective(1000px) rotateY(0deg) rotateX(0deg);
+}
+
+.previewScreen {
+  background: var(--gray-50);
+  border-radius: 24px;
+  padding: 20px 16px;
+  min-height: 320px;
+}
+
+.previewHeader {
+  margin-bottom: 20px;
+}
+
+.previewTitle {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--gray-900);
+  letter-spacing: -0.02em;
+}
+
+.previewExercise {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 16px;
+  background: white;
+  border-radius: 12px;
+  margin-bottom: 10px;
+  border: 1px solid var(--gray-200);
+}
+
+.previewName {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--gray-900);
+}
+
+.previewSets {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--gray-500);
+}
+
+.previewButton {
+  margin-top: 16px;
+  padding: 14px;
+  background: var(--gradient-primary);
+  color: white;
+  font-weight: 600;
+  font-size: 0.9375rem;
+  text-align: center;
+  border-radius: 12px;
+  box-shadow: var(--shadow-blue);
+}
+
+/* Decorative Circles */
+.circleDecoration {
+  position: absolute;
+  width: 800px;
+  height: 800px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(26, 143, 227, 0.08) 0%,
+    rgba(255, 255, 255, 0) 70%
+  );
+  bottom: -300px;
+  right: -200px;
+  z-index: 1;
+  animation: floatSlow 20s ease-in-out infinite;
+}
+
+.circleDecoration2 {
+  position: absolute;
+  width: 600px;
+  height: 600px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(249, 200, 70, 0.08) 0%,
+    rgba(255, 255, 255, 0) 70%
+  );
+  top: -200px;
+  left: -200px;
+  z-index: 1;
+  animation: floatSlow 25s ease-in-out infinite reverse;
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(20px, 20px);
+  }
+}
+
+/* Typography with Entrance Animations */
+.tagline {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--gray-600);
+  margin-bottom: 1.25rem;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  animation: fadeInUp 0.6s ease-out both;
+  background: white;
+  padding: 0.5rem 1rem 0.5rem 0.625rem;
+  border-radius: 100px;
+  border: 1px solid var(--gray-200);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.taglineLogo {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+}
+
+.headline {
+  font-size: 3.75rem;
+  text-align: left;
+  margin-bottom: 1.25rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  color: var(--gray-900);
+  max-width: 100%;
+  animation: fadeInUp 0.6s ease-out 0.1s both;
+}
+
+.headlineAccent {
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.subheadline {
+  font-size: 1.25rem;
+  text-align: left;
+  max-width: 480px;
+  margin-bottom: 2rem;
+  color: var(--gray-600);
+  font-weight: 400;
+  line-height: 1.6;
+  animation: fadeInUp 0.6s ease-out 0.2s both;
+}
+
+.socialProof {
+  font-size: 0.875rem;
+  color: var(--gray-500);
+  margin-top: 1.5rem;
+  animation: fadeInUp 0.6s ease-out 0.4s both;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* CTA Buttons */
+.ctaContainer {
+  display: flex;
+  justify-content: flex-start;
+  gap: 1rem;
+  margin-top: 2rem;
+  animation: fadeInUp 0.6s ease-out 0.3s both;
+}
+
+.ctaButton {
+  background: var(--gradient-primary);
+  color: white;
+  font-weight: 600;
+  padding: 0.875rem 1.75rem;
+  border-radius: 12px;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  font-size: 1.0625rem;
+  letter-spacing: -0.01em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  box-shadow: var(--shadow-blue);
+}
+
+.ctaButton:hover {
+  box-shadow: var(--shadow-blue-hover);
+  transform: translateY(-2px);
+  text-decoration: none;
+}
+
+.ctaButton svg {
+  transition: transform 0.2s ease;
+}
+
+.ctaButton:hover svg {
+  transform: translateX(2px);
+}
+
+.secondaryButton {
+  background-color: white;
+  color: var(--gray-700);
+  border: 1px solid var(--gray-300);
+  font-weight: 600;
+  padding: 0.875rem 1.75rem;
+  border-radius: 12px;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  font-size: 1.0625rem;
+  letter-spacing: -0.01em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.secondaryButton:hover {
+  background-color: var(--gray-50);
+  border-color: var(--gray-400);
+  text-decoration: none;
+  transform: translateY(-2px);
+}
+
+/* ========================================
+   Features Section
+   ======================================== */
+
+.features {
+  padding: 5rem 0;
+  background: white;
+  position: relative;
+}
+
+.featuresContainer {
+  max-width: 1000px;
+}
+
+.featuresTitle {
+  text-align: center;
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--gray-900);
+  margin: 0 0 3rem;
+  letter-spacing: -0.02em;
+}
+
+.featuresGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2rem;
+}
+
+.featureCard {
+  text-align: center;
+  padding: 2rem 1.5rem;
+  border-radius: 16px;
+  background: var(--gray-50);
+  border: 1px solid var(--gray-200);
+  transition: all 0.3s ease;
+  animation: fadeInUp 0.5s ease-out both;
+}
+
+.featureCard:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(15, 23, 42, 0.08);
+  border-color: var(--brand-blue-muted);
+}
+
+.featureIcon {
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--brand-blue-light);
+  border-radius: 14px;
+  color: var(--brand-blue);
+}
+
+.featureTitle {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--gray-900);
+  margin: 0 0 0.75rem;
+  letter-spacing: -0.01em;
+}
+
+.featureDescription {
+  font-size: 0.9375rem;
+  color: var(--gray-600);
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* ========================================
+   Final CTA Section
+   ======================================== */
+
+.finalCta {
+  padding: 5rem 0;
+  background: linear-gradient(180deg, white 0%, var(--gray-50) 100%);
+  text-align: center;
+}
+
+.finalCtaContainer {
+  max-width: 500px;
+}
+
+.finalCtaTitle {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--gray-900);
+  margin: 0 0 0.75rem;
+  letter-spacing: -0.02em;
+}
+
+.finalCtaSubtitle {
+  font-size: 1.125rem;
+  color: var(--gray-600);
+  margin: 0 0 1.75rem;
+  line-height: 1.5;
+}
+
+/* ========================================
+   Responsive Adjustments
+   ======================================== */
+
+@media (max-width: 1024px) {
+  .heroContent {
+    padding: 2rem 0;
+  }
+
+  .headline {
+    font-size: 3rem;
+  }
+
+  .previewPhone {
+    width: 240px;
+  }
+
+  .previewScreen {
+    min-height: 280px;
+    padding: 16px 14px;
+  }
+
+  .featuresGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .featuresTitle {
+    font-size: 1.75rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero {
+    min-height: auto;
+    padding: 4rem 0 3rem;
+  }
+
+  .heroContent {
+    flex-direction: column;
+    text-align: center;
+    gap: 2.5rem;
+  }
+
+  .textContent {
+    text-align: center;
+    max-width: 100%;
+  }
+
+  .tagline {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .headline {
+    text-align: center;
+    font-size: 2.5rem;
+  }
+
+  .subheadline {
+    text-align: center;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .socialProof {
+    text-align: center;
+  }
+
+  .ctaContainer {
+    justify-content: center;
+  }
+
+  .appPreview {
+    order: -1;
+  }
+
+  .previewPhone {
+    width: 260px;
+    transform: none;
+  }
+
+  .previewPhone:hover {
+    transform: none;
+  }
+
+  .features {
+    padding: 3.5rem 0;
+  }
+
+  .featuresTitle {
+    font-size: 1.5rem;
+    margin-bottom: 2rem;
+  }
+
+  .featuresGrid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+
+  .featureCard {
+    padding: 1.25rem 1rem;
+  }
+
+  .featureIcon {
+    width: 48px;
+    height: 48px;
+    margin-bottom: 1rem;
+  }
+
+  .finalCta {
+    padding: 3.5rem 0;
+  }
+
+  .finalCtaTitle {
+    font-size: 1.5rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .headline {
+    font-size: 2.25rem;
+  }
+
+  .subheadline {
+    font-size: 1.125rem;
+  }
+
+  .ctaContainer {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .ctaButton, .secondaryButton {
+    width: 100%;
+  }
+
+  .previewPhone {
+    width: 240px;
+  }
+
+  .featuresGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .featureCard {
+    padding: 1.25rem;
+  }
+}
